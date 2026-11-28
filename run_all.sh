@@ -13,5 +13,6 @@ python3 -I src/vusguard/reproduce_v1.py build/repro_v1
 python3 -I src/vusguard/batch_resolve.py
 python3 -I src/vusguard/build_label_provenance.py
 python3 -I src/experiments/run_v1_baseline.py   # stops if V1 is not reproduced exactly
+python3 -I src/experiments/run_comparison.py
 python3 -m pytest
 echo "Done. Launch the app with:  streamlit run app/app.py"

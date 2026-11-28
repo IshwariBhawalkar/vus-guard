@@ -65,6 +65,13 @@ How to read these numbers:
 - Pooled AUC hides weaker within-drug performance, and several drugs have very few labelled missense variants.
   See [docs/METHODS_AND_LIMITATIONS.md](docs/METHODS_AND_LIMITATIONS.md).
 
+## Model-improvement experiment (step 3)
+
+Random Forest, gradient boosting and logistic regression with biologically motivated features were compared with V1
+under identical, leakage-aware cross-validation against four pre-approved adoption criteria. **None met the criteria
+(best missense AUC 0.957 vs V1 0.962), so V1 remains the model.** Details:
+`reports/v2_experiment/comparison_summary.md` and `docs/METHODS_AND_LIMITATIONS.md`.
+
 ## Model calls vs final decisions (all 33,906 WHO grade-3 variants)
 
 | V1 model decision → final decision | R | S | abstain |
@@ -120,6 +127,10 @@ python3 -I src/vusguard/batch_resolve.py
 
 ```bash
 python3 -I src/experiments/run_v1_baseline.py   # model-comparison harness; must reproduce V1 exactly
+```
+
+```bash
+python3 -I src/experiments/run_comparison.py    # step 3 comparison (about 2 minutes)
 ```
 
 ```bash

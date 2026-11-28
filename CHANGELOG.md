@@ -1,5 +1,12 @@
 # Changelog
 
+## Model-improvement step 3: comparison of candidate models (V1 retained)
+- `src/experiments/arms.py`: four pre-declared arms (V1 logistic regression, Random Forest, gradient boosting,
+  logistic regression with biologically motivated features). Settings fixed in advance.
+- `src/experiments/run_comparison.py`: identical leakage-aware evaluation for every arm, with paired group-bootstrap
+  98.75% CIs and the four approved adoption criteria. Results are byte-reproducible.
+- Outcome: no candidate met the criteria; V1 is unchanged and remains the model. The app is not changed.
+
 ## Model-improvement step 2: label provenance and experiment harness
 - `data/processed/label_provenance.csv` (+ `provenance/label_provenance.json`): the origin of each of the 1,800 V1
   training labels, from the same pinned WHO sheet. Labels are unchanged.
