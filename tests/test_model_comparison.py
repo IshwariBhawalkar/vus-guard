@@ -71,8 +71,45 @@ def test_committed_results_outcome():
 
 
 @pytest.mark.slow
-def test_experiment_reproduces_byte_identical(tmp_path, monkeypatch):
+def test_experiment_reproduces(tmp_path, monkeypatch):
+    """Re-running the comparison reproduces the committed results.
+
+    Deterministic outputs (structure, key order, integers, strings, and every pass / all_four_pass /
+    outcome decision flag) must match exactly. Float metric values are compared with a tolerance far
+    tighter than any meaningful model difference (a real change moves a metric by >1e-3) but looser
+    than cross-machine floating-point noise (~1e-15). Byte-for-byte identity is NOT required across
+    different hardware; it holds only within one machine.
+    """
     import run_comparison as rc
     monkeypatch.setattr(rc, "OUT_DIR", str(tmp_path))
     rc.main()
-    assert open(tmp_path / "comparison_results.json", "rb").read() == open(RESULTS, "rb").read()
+    got = json.load(open(tmp_path / "comparison_results.json"))
+    want = json.load(open(RESULTS))
+
+    def compare(a, b, path=""):
+        assert type(a) is type(b), f"{path}: type {type(a).__name__} != {type(b).__name__}"
+        if isinstance(a, dict):
+            assert list(a.keys()) == list(b.keys()), f"{path}: keys or their order differ"
+            for k in a:
+                compare(a[k], b[k], f"{path}.{k}")
+        elif isinstance(a, list):
+            assert len(a) == len(b), f"{path}: length {len(a)} != {len(b)}"
+            for i, (x, y) in enumerate(zip(a, b)):
+                compare(x, y, f"{path}[{i}]")
+        elif isinstance(a, bool):                    # decision flags (pass / all_four_pass): exact
+            assert a == b, f"{path}: {a} != {b}"
+        elif isinstance(a, float):                   # metric values: tolerant to cross-machine float noise
+            assert np.isclose(a, b, rtol=1e-6, atol=1e-9), f"{path}: {a} != {b}"
+        else:                                        # ints, strings, None (counts, names, ordering): exact
+            assert a == b, f"{path}: {a!r} != {b!r}"
+
+    compare(got, want)
+    # deterministic outputs asserted exactly, independent of the float tolerance above
+    assert got["outcome"] == want["outcome"]                     # proposed model, passing candidates
+    assert got["criteria_thresholds"] == want["criteria_thresholds"]
+    assert got["evaluation"] == want["evaluation"]              # rows, counts, seeds, bootstrap config, drug order
+    for name, comp in got["comparisons"].items():
+        assert comp["all_four_pass"] == want["comparisons"][name]["all_four_pass"], name
+        for crit, v in comp.items():
+            if isinstance(v, dict) and "pass" in v:
+                assert v["pass"] == want["comparisons"][name][crit]["pass"], (name, crit)
