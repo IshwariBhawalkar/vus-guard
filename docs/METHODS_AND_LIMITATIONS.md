@@ -90,21 +90,53 @@ not committed.
   (`Genotype ETL - PySpark/phenotypic_data_views.py`).
 - Predictions on WHO grade-3 variants are hypotheses. None has been checked against laboratory phenotypes.
 
-### Label circularity
-Of the 1,383 "resistant" training labels, **917 were graded *uncertain* by WHO's statistical algorithm** and were
-upgraded by WHO expert rules: 764 by loss of function, 109 by RRDR, and others. These rules depend on gene, effect
-and position, which the model also sees. The `all_in_scope` AUC (0.985) therefore partly measures recovery of WHO's
-rules.
+### Training labels and their origin (label circularity)
+Labels are WHO final grades: 1 or 2 → R, 4 or 5 → S, for in-scope effects. There are 1,800 rows (1,383 R, 417 S).
+They are **not changed**.
 
-In an audit analysis (not yet a committed script) on missense variants, AUC fell only from 0.956 to 0.949 when
-rule-derived labels were excluded (n = 448).
+`data/processed/label_provenance.csv` (built by `src/vusguard/build_label_provenance.py`; source and checksums in
+`provenance/label_provenance.json`) records how WHO reached each grade. It uses two columns of the same pinned WHO
+sheet: the initial statistical grade, and "Additional grading criteria applied".
+
+| Label origin | R | S | Meaning |
+|---|---:|---:|---|
+| `algorithm` | 378 | 375 | Grade from WHO's statistical (SOLO) algorithm, with no further criterion |
+| `algorithm_qualified` | 78 | 0 | Statistical grade with a WHO data qualifier (ALL-dataset only, WHO-dataset interim, inflated PPV) |
+| `expert_rule` | 895 | 0 | WHO expert rule: loss of function 764, RRDR 109, cross-resistance 18, borderline 4 |
+| `external_evidence` | 32 | 42 | Literature, allelic-exchange selection evidence, WHO-endorsed assay, previous WHO guidance |
+
+**920 of the 1,383 R labels had an initial statistical grade of 3 (uncertain)**, and 6 had none. Their R label comes
+from rules or other evidence. These rules depend on gene, effect and position, which the model also sees, so the
+`all_in_scope` AUC (0.985) partly measures recovery of WHO's rules.
+
+To check this, models are also **scored** on the *algorithm-supported* labels: those whose initial statistical grade
+was itself R or S (523 of the 630 missense rows). Training labels are never changed for this.
+
+V1 results from `src/experiments/run_v1_baseline.py` (`reports/v2_experiment/v1_baseline.json`; position-grouped
+CV, mean ± SD over 3 seeds):
+
+| Missense subset | n | V1 ROC-AUC |
+|---|---:|---:|
+| All labels | 630 | 0.962 ± 0.004 |
+| Algorithm-supported labels | 523 | 0.958 ± 0.005 |
+| No additional criterion | 448 | 0.954 ± 0.005 |
+
+The missense result is therefore not mainly an artefact of WHO's rules.
 
 ### Pooled AUC hides weaker within-drug performance
 - The gene-prior baseline alone reaches 0.893 and the hotspot-distance baseline 0.944.
-- Within-drug missense AUCs from the same audit analysis: rifampicin 0.999, ethambutol 0.92, moxifloxacin 0.91,
-  levofloxacin 0.88, pyrazinamide 0.84, isoniazid 0.79, streptomycin 0.75.
-- Amikacin, kanamycin, linezolid and delamanid have 8, 4, 3 and 1 labelled missense variants, so they are
-  effectively unvalidated.
+- V1 within-drug missense ROC-AUC (same source, mean ± SD over 3 seeds), for drugs with ≥ 20 labelled missense
+  variants and ≥ 5 of each class:
+  - rifampicin 0.999 ± 0.000 (n = 140)
+  - moxifloxacin 0.921 ± 0.025 (n = 32)
+  - ethambutol 0.912 ± 0.013 (n = 59)
+  - levofloxacin 0.886 ± 0.031 (n = 36)
+  - isoniazid 0.881 ± 0.062 (n = 36, only 6 R)
+  - pyrazinamide 0.869 ± 0.020 (n = 236, only 32 S)
+  - streptomycin 0.725 ± 0.047 (n = 20)
+- The other 8 drugs have too few labelled missense variants to evaluate: amikacin 8 (no R), kanamycin 4 (no R),
+  linezolid 3, delamanid 1, ethionamide 12, capreomycin 9, clofazimine 16, bedaquiline 18. Their AUCs (often 1.0)
+  are not meaningful.
 
 ### Generalisation, calibration and features
 - The model does not transfer to unseen genes (gene-grouped AUC 0.545).

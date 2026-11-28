@@ -1,0 +1,87 @@
+{
+  "description": "Origin of each V1 training label (WHO final grade 1/2 -> R, 4/5 -> S; in-scope effects). Labels are unchanged; this only records how WHO reached each grade.",
+  "source": {
+    "repository": "https://github.com/GTB-tbsequencing/mutation-catalogue-2023",
+    "commit": "0bb3914348c5a4c981859601447834c08f03ee3d",
+    "file": "Final Result Files/WHO-UCN-TB-2023.7-eng.xlsx",
+    "sha256": "0cd2be5e90d9d43bffb7972d377ea7e2a66e57c77a9243f4fb85c9dd51f680db",
+    "sheet": "Catalogue_master_file (header row 3)",
+    "columns": [
+      "INITIAL CONFIDENCE GRADING (col 48)",
+      "Additional grading criteria applied (col 104)",
+      "FINAL CONFIDENCE GRADING (col 105)"
+    ],
+    "licence": "ODC-By 1.0"
+  },
+  "verified": "Rows, order and final grades are identical to data/processed/catalogue_slim.csv (frozen V1 input).",
+  "label_origin_definitions": {
+    "algorithm": "no additional criterion; grade from WHO's statistical (SOLO) algorithm",
+    "algorithm_qualified": [
+      "Evidence from ALL dataset only",
+      "Interim based on WHO dataset",
+      "Potentially inflated PPV"
+    ],
+    "expert_rule": [
+      "BDQ-CFZ cross-resistance",
+      "Borderline",
+      "FQ cross-resistance",
+      "INH-ETO cross-resistance",
+      "Indel frameshift or premature stop codon (LoF)",
+      "RRDR"
+    ],
+    "external_evidence": [
+      "Literature evidence",
+      "Selection evidence",
+      "WHO-endorsed gDST assay",
+      "Previous WHO guidance"
+    ]
+  },
+  "algorithm_supported_definition": "WHO's initial statistical grade was 1, 2, 4 or 5 (not 3 'uncertain', not missing)",
+  "evaluation_use": "Training labels are never changed. Models are additionally SCORED on the algorithm-supported subset to check that performance is not only recovery of WHO expert rules.",
+  "output": {
+    "path": "data/processed/label_provenance.csv",
+    "sha256": "045c2e8bc9e038ddc75636313157df14293f61cd28d9ddd0dd9eb130ae0a954f"
+  },
+  "counts": {
+    "rows": 1800,
+    "R": 1383,
+    "S": 417,
+    "label_origin_by_label": {
+      "algorithm": {
+        "R": 378,
+        "S": 375
+      },
+      "algorithm_qualified": {
+        "R": 78
+      },
+      "expert_rule": {
+        "R": 895
+      },
+      "external_evidence": {
+        "S": 42,
+        "R": 32
+      }
+    },
+    "R_labels_initially_uncertain": 920,
+    "R_labels_without_initial_grade": 6,
+    "algorithm_supported": {
+      "R": 457,
+      "S": 417
+    },
+    "missense": {
+      "all": {
+        "R": 411,
+        "S": 219
+      },
+      "algorithm_supported": {
+        "R": 304,
+        "S": 219
+      },
+      "label_origin_algorithm_only": {
+        "R": 259,
+        "S": 189
+      }
+    }
+  },
+  "built": "2026-11-28"
+}

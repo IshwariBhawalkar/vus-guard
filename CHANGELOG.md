@@ -1,5 +1,14 @@
 # Changelog
 
+## Model-improvement step 2: label provenance and experiment harness
+- `data/processed/label_provenance.csv` (+ `provenance/label_provenance.json`): the origin of each of the 1,800 V1
+  training labels, from the same pinned WHO sheet. Labels are unchanged.
+- Correction: **920** (not 917) R labels had an initial WHO statistical grade of 'uncertain'. 917 counted only those
+  upgraded to grade 2; 3 rpoB borderline mutations were upgraded to grade 1.
+- `src/experiments/harness.py`: shared leakage-aware evaluation (V1's own folds, calibration splits, hotspot features
+  and conformal code). `run_v1_baseline.py` reproduces every frozen V1 result exactly and records V1's per-drug and
+  algorithm-supported-label baselines. Audit per-drug figures (single seed) are replaced by these 3-seed figures.
+
 ## Simplification (approved scope: focus on improving the ML model)
 - Reason codes reduced from 20 to 10 plain-language codes, with identical decisions for all 33,906 WHO grade-3
   variants (tested).

@@ -1,0 +1,226 @@
+{
+  "purpose": "Step 2: the shared harness must reproduce the frozen V1 results exactly before any comparison.",
+  "v1_reproduced_exactly": true,
+  "reproduction_checks": {
+    "missense_only_roc_auc": {
+      "reproduced": {
+        "mean": 0.9621926696219266,
+        "std": 0.004447063496914968
+      },
+      "frozen": {
+        "mean": 0.9621926696219266,
+        "std": 0.004447063496914968
+      },
+      "match": true
+    },
+    "all_in_scope_roc_auc": {
+      "reproduced": {
+        "mean": 0.9851560544767367,
+        "std": 0.0012561787969310734
+      },
+      "frozen": {
+        "mean": 0.9851560544767367,
+        "std": 0.0012561787969310734
+      },
+      "match": true
+    },
+    "missense_conformal_alpha_0.10": {
+      "reproduced": {
+        "coverage": 0.9185185185185185,
+        "abstain_rate": 0.06560846560846562,
+        "acc_decided": 0.9149544199427869
+      },
+      "frozen": {
+        "coverage": 0.9185185185185185,
+        "abstain_rate": 0.06560846560846562,
+        "acc_decided": 0.9149544199427869
+      },
+      "match": true
+    },
+    "oof_seed0_vs_reports_oof_predictions": {
+      "max_abs_p_diff": 1.7397194795876203e-13,
+      "decisions_identical": true,
+      "match": true
+    },
+    "gene_grouped_missense_auc": {
+      "reproduced": [
+        0.5820751258207513,
+        0.5064271350642714,
+        0.5463564754635648
+      ],
+      "frozen": [
+        0.5820751258207513,
+        0.5064271350642714,
+        0.5463564754635648
+      ],
+      "match": true
+    }
+  },
+  "v1_baseline": {
+    "missense_roc_auc": {
+      "mean": 0.9621926696219266,
+      "std": 0.004447063496914968
+    },
+    "missense_roc_auc_algorithm_supported_labels_only": {
+      "mean": 0.9578276455980133,
+      "std": 0.004710164959334502
+    },
+    "missense_roc_auc_no_additional_criterion_only": {
+      "mean": 0.9544987164034784,
+      "std": 0.004768266542191213
+    },
+    "missense_n": {
+      "all": 630,
+      "algorithm_supported": 523,
+      "no_additional_criterion": 448
+    },
+    "missense_per_drug": {
+      "Amikacin": {
+        "n": 8,
+        "n_R": 0,
+        "n_S": 8,
+        "sufficient_data": false,
+        "roc_auc": null
+      },
+      "Bedaquiline": {
+        "n": 18,
+        "n_R": 14,
+        "n_S": 4,
+        "sufficient_data": false,
+        "roc_auc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Capreomycin": {
+        "n": 9,
+        "n_R": 2,
+        "n_S": 7,
+        "sufficient_data": false,
+        "roc_auc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Clofazimine": {
+        "n": 16,
+        "n_R": 8,
+        "n_S": 8,
+        "sufficient_data": false,
+        "roc_auc": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      },
+      "Delamanid": {
+        "n": 1,
+        "n_R": 1,
+        "n_S": 0,
+        "sufficient_data": false,
+        "roc_auc": null
+      },
+      "Ethambutol": {
+        "n": 59,
+        "n_R": 13,
+        "n_S": 46,
+        "sufficient_data": true,
+        "roc_auc": {
+          "mean": 0.9124860646599777,
+          "std": 0.013261290137536628
+        }
+      },
+      "Ethionamide": {
+        "n": 12,
+        "n_R": 10,
+        "n_S": 2,
+        "sufficient_data": false,
+        "roc_auc": {
+          "mean": 0.9833333333333334,
+          "std": 0.023570226039551608
+        }
+      },
+      "Isoniazid": {
+        "n": 36,
+        "n_R": 6,
+        "n_S": 30,
+        "sufficient_data": true,
+        "roc_auc": {
+          "mean": 0.8814814814814816,
+          "std": 0.06158625610487366
+        }
+      },
+      "Kanamycin": {
+        "n": 4,
+        "n_R": 0,
+        "n_S": 4,
+        "sufficient_data": false,
+        "roc_auc": null
+      },
+      "Levofloxacin": {
+        "n": 36,
+        "n_R": 18,
+        "n_S": 18,
+        "sufficient_data": true,
+        "roc_auc": {
+          "mean": 0.8858024691358025,
+          "std": 0.030553996717937227
+        }
+      },
+      "Linezolid": {
+        "n": 3,
+        "n_R": 1,
+        "n_S": 2,
+        "sufficient_data": false,
+        "roc_auc": {
+          "mean": 0.5,
+          "std": 0.0
+        }
+      },
+      "Moxifloxacin": {
+        "n": 32,
+        "n_R": 18,
+        "n_S": 14,
+        "sufficient_data": true,
+        "roc_auc": {
+          "mean": 0.9206349206349206,
+          "std": 0.025305722843530425
+        }
+      },
+      "Pyrazinamide": {
+        "n": 236,
+        "n_R": 204,
+        "n_S": 32,
+        "sufficient_data": true,
+        "roc_auc": {
+          "mean": 0.8690767973856209,
+          "std": 0.020453793811265476
+        }
+      },
+      "Rifampicin": {
+        "n": 140,
+        "n_R": 103,
+        "n_S": 37,
+        "sufficient_data": true,
+        "roc_auc": {
+          "mean": 0.9991253389311642,
+          "std": 0.0001236957546027528
+        }
+      },
+      "Streptomycin": {
+        "n": 20,
+        "n_R": 13,
+        "n_S": 7,
+        "sufficient_data": true,
+        "roc_auc": {
+          "mean": 0.7252747252747253,
+          "std": 0.0474779538344898
+        }
+      }
+    },
+    "unseen_gene_missense_roc_auc": {
+      "mean": 0.5449529121161958,
+      "std": 0.030899105908593044
+    }
+  },
+  "note": "Baseline breakdowns are V1's out-of-fold predictions re-scored on subsets; nothing is retrained differently."
+}

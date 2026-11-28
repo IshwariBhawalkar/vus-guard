@@ -119,6 +119,10 @@ python3 -I src/vusguard/batch_resolve.py
 ```
 
 ```bash
+python3 -I src/experiments/run_v1_baseline.py   # model-comparison harness; must reproduce V1 exactly
+```
+
+```bash
 python3 -m pytest
 ```
 
@@ -141,7 +145,7 @@ vus-guard/
 │   ├── features.py, train.py       V1 feature and training code (unchanged)
 │   ├── predict.py                  V1 single-variant inference (unchanged; used for comparison)
 │   ├── sanity_checks.py, plots.py  V1 checks and figures (unchanged)
-│   └── vusguard/                   decision layer
+│   ├── vusguard/                   decision layer
 │       ├── hgvs.py                 mutation parsing / WHO-style normalisation
 │       ├── reference.py            H37Rv validation and annotation
 │       ├── build_reference.py      builds + verifies data/reference/
@@ -150,9 +154,11 @@ vus-guard/
 │       ├── resolve.py              decision function shared by the app and the batch
 │       ├── batch_resolve.py        writes reports/v1.1_resolved/
 │       ├── reproduce_v1.py         isolated retraining check
+│       ├── build_label_provenance.py  origin of each training label (WHO statistics vs expert rules)
 │       └── provenance.py           checksums and pinned fetches
+│   └── experiments/                model-improvement experiments (harness reproduces V1 exactly)
 ├── models/                         FROZEN V1 model and catalogue lookup
-├── data/processed/                 FROZEN WHO slim catalogue
+├── data/processed/                 FROZEN WHO slim catalogue; label_provenance.csv (derived)
 ├── data/reference/                 verified H37Rv tables
 ├── reports/                        FROZEN V1 outputs; v1.1_resolved/ holds the decision-layer summary
 ├── provenance/                     checksums and source pins
