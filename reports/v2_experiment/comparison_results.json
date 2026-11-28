@@ -1,0 +1,1172 @@
+{
+  "arms": {
+    "v1_logreg": {
+      "missense": {
+        "roc_auc": {
+          "mean": 0.9621926696219267,
+          "sd": 0.004447063496915019
+        },
+        "pr_auc": {
+          "mean": 0.9762519217093537,
+          "sd": 0.0037324250591080094
+        },
+        "brier_raw": {
+          "mean": 0.07288776117681704,
+          "sd": 0.0032705226814094763
+        },
+        "brier_calibrated": {
+          "mean": 0.06113632088469559,
+          "sd": 0.0025687382320402977
+        },
+        "ece_calibrated": {
+          "mean": 0.03365435150013574,
+          "sd": 0.005534994635880421
+        },
+        "unseen_gene_roc_auc": {
+          "mean": 0.5449529121161958,
+          "sd": 0.030899105908593044
+        },
+        "conformal_alpha_0.10": {
+          "coverage_R": {
+            "mean": 0.9229521492295215,
+            "sd": 0.023280940947943723
+          },
+          "coverage_S": {
+            "mean": 0.9101978691019786,
+            "sd": 0.021525320584065373
+          },
+          "abstain_rate": {
+            "mean": 0.06560846560846562,
+            "sd": 0.010395176034067989
+          },
+          "accuracy_on_answered": {
+            "mean": 0.9149544199427869,
+            "sd": 0.010616796969873504
+          },
+          "sensitivity_on_answered": {
+            "mean": 0.9180203345196172,
+            "sd": 0.028540338162816724
+          },
+          "specificity_on_answered": {
+            "mean": 0.9091283136425087,
+            "sd": 0.021024242721134404
+          }
+        }
+      },
+      "missense_algorithm_supported_roc_auc": {
+        "mean": 0.9578276455980133,
+        "sd": 0.004710164959334502
+      },
+      "all_in_scope_roc_auc": {
+        "mean": 0.9851560544767367,
+        "sd": 0.0012561787969310686
+      },
+      "label_permutation_missense_auc": {
+        "mean": 0.4967789716759041,
+        "sd": 0.01881424831208105
+      },
+      "per_drug_missense": {
+        "Amikacin": {
+          "n": 8,
+          "n_R": 0,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Bedaquiline": {
+          "n": 18,
+          "n_R": 14,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Capreomycin": {
+          "n": 9,
+          "n_R": 2,
+          "n_S": 7,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Clofazimine": {
+          "n": 16,
+          "n_R": 8,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Delamanid": {
+          "n": 1,
+          "n_R": 1,
+          "n_S": 0,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Ethambutol": {
+          "n": 59,
+          "n_R": 13,
+          "n_S": 46,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9124860646599777,
+            "sd": 0.013261290137536618
+          }
+        },
+        "Ethionamide": {
+          "n": 12,
+          "n_R": 10,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.9833333333333334,
+            "sd": 0.023570226039551608
+          }
+        },
+        "Isoniazid": {
+          "n": 36,
+          "n_R": 6,
+          "n_S": 30,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8814814814814816,
+            "sd": 0.06158625610487371
+          }
+        },
+        "Kanamycin": {
+          "n": 4,
+          "n_R": 0,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Levofloxacin": {
+          "n": 36,
+          "n_R": 18,
+          "n_S": 18,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8858024691358025,
+            "sd": 0.030553996717937237
+          }
+        },
+        "Linezolid": {
+          "n": 3,
+          "n_R": 1,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.5,
+            "sd": 0.0
+          }
+        },
+        "Moxifloxacin": {
+          "n": 32,
+          "n_R": 18,
+          "n_S": 14,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9206349206349206,
+            "sd": 0.025305722843530425
+          }
+        },
+        "Pyrazinamide": {
+          "n": 236,
+          "n_R": 204,
+          "n_S": 32,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8690767973856209,
+            "sd": 0.020453793811265476
+          }
+        },
+        "Rifampicin": {
+          "n": 140,
+          "n_R": 103,
+          "n_S": 37,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9991253389311642,
+            "sd": 0.0001236957546027528
+          }
+        },
+        "Streptomycin": {
+          "n": 20,
+          "n_R": 13,
+          "n_S": 7,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.7252747252747253,
+            "sd": 0.04747795383448984
+          }
+        }
+      }
+    },
+    "random_forest": {
+      "missense": {
+        "roc_auc": {
+          "mean": 0.9551526328848596,
+          "sd": 0.003411286692411888
+        },
+        "pr_auc": {
+          "mean": 0.9651823288968923,
+          "sd": 0.002903124963316537
+        },
+        "brier_raw": {
+          "mean": 0.06516544209870755,
+          "sd": 0.0015886179890738693
+        },
+        "brier_calibrated": {
+          "mean": 0.061830144301322644,
+          "sd": 0.0010862360526857802
+        },
+        "ece_calibrated": {
+          "mean": 0.036276296961312016,
+          "sd": 0.00391436399585747
+        },
+        "unseen_gene_roc_auc": {
+          "mean": 0.5562906672295734,
+          "sd": 0.016285631557860773
+        },
+        "conformal_alpha_0.10": {
+          "coverage_R": {
+            "mean": 0.9148418491484184,
+            "sd": 0.023421782770792595
+          },
+          "coverage_S": {
+            "mean": 0.9178082191780822,
+            "sd": 0.007456589780161881
+          },
+          "abstain_rate": {
+            "mean": 0.0835978835978836,
+            "sd": 0.025075122986397427
+          },
+          "accuracy_on_answered": {
+            "mean": 0.918723569208653,
+            "sd": 0.016190081374082965
+          },
+          "sensitivity_on_answered": {
+            "mean": 0.915772622439289,
+            "sd": 0.027569941469192023
+          },
+          "specificity_on_answered": {
+            "mean": 0.9237032485156579,
+            "sd": 0.010778183227976393
+          }
+        }
+      },
+      "missense_algorithm_supported_roc_auc": {
+        "mean": 0.9518044540575182,
+        "sd": 0.0037734936643829885
+      },
+      "all_in_scope_roc_auc": {
+        "mean": 0.9833365411792041,
+        "sd": 0.0006470119999167231
+      },
+      "label_permutation_missense_auc": {
+        "mean": 0.5070633792327761,
+        "sd": 0.010857905622808488
+      },
+      "per_drug_missense": {
+        "Amikacin": {
+          "n": 8,
+          "n_R": 0,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Bedaquiline": {
+          "n": 18,
+          "n_R": 14,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.9821428571428571,
+            "sd": 0.025253813613805284
+          }
+        },
+        "Capreomycin": {
+          "n": 9,
+          "n_R": 2,
+          "n_S": 7,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Clofazimine": {
+          "n": 16,
+          "n_R": 8,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Delamanid": {
+          "n": 1,
+          "n_R": 1,
+          "n_S": 0,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Ethambutol": {
+          "n": 59,
+          "n_R": 13,
+          "n_S": 46,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9202898550724639,
+            "sd": 0.031650099368067786
+          }
+        },
+        "Ethionamide": {
+          "n": 12,
+          "n_R": 10,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Isoniazid": {
+          "n": 36,
+          "n_R": 6,
+          "n_S": 30,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9222222222222222,
+            "sd": 0.019772367133391297
+          }
+        },
+        "Kanamycin": {
+          "n": 4,
+          "n_R": 0,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Levofloxacin": {
+          "n": 36,
+          "n_R": 18,
+          "n_S": 18,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8981481481481483,
+            "sd": 0.024819625682746562
+          }
+        },
+        "Linezolid": {
+          "n": 3,
+          "n_R": 1,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.6666666666666666,
+            "sd": 0.4714045207910317
+          }
+        },
+        "Moxifloxacin": {
+          "n": 32,
+          "n_R": 18,
+          "n_S": 14,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8902116402116403,
+            "sd": 0.028308114496074996
+          }
+        },
+        "Pyrazinamide": {
+          "n": 236,
+          "n_R": 204,
+          "n_S": 32,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.824908088235294,
+            "sd": 0.009777557228696625
+          }
+        },
+        "Rifampicin": {
+          "n": 140,
+          "n_R": 103,
+          "n_S": 37,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.997463482900376,
+            "sd": 0.0006887088143104899
+          }
+        },
+        "Streptomycin": {
+          "n": 20,
+          "n_R": 13,
+          "n_S": 7,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.7692307692307693,
+            "sd": 0.05603318146805256
+          }
+        }
+      }
+    },
+    "grad_boosting": {
+      "missense": {
+        "roc_auc": {
+          "mean": 0.9423835394238355,
+          "sd": 0.005157649283484354
+        },
+        "pr_auc": {
+          "mean": 0.953875392469902,
+          "sd": 0.0026388777887729337
+        },
+        "brier_raw": {
+          "mean": 0.07038959825231826,
+          "sd": 0.005566599751841672
+        },
+        "brier_calibrated": {
+          "mean": 0.06675337925860503,
+          "sd": 0.005629853060007514
+        },
+        "ece_calibrated": {
+          "mean": 0.0385408341193055,
+          "sd": 0.007475793575540412
+        },
+        "unseen_gene_roc_auc": {
+          "mean": 0.5274213319408799,
+          "sd": 0.03709975240280413
+        },
+        "conformal_alpha_0.10": {
+          "coverage_R": {
+            "mean": 0.9034874290348743,
+            "sd": 0.02515500797935248
+          },
+          "coverage_S": {
+            "mean": 0.9056316590563166,
+            "sd": 0.011984791284645059
+          },
+          "abstain_rate": {
+            "mean": 0.12380952380952381,
+            "sd": 0.05250106478901977
+          },
+          "accuracy_on_answered": {
+            "mean": 0.9077824803088106,
+            "sd": 0.025467855557985693
+          },
+          "sensitivity_on_answered": {
+            "mean": 0.9039534166301944,
+            "sd": 0.03369865863352007
+          },
+          "specificity_on_answered": {
+            "mean": 0.9145444344752761,
+            "sd": 0.018500416047306553
+          }
+        }
+      },
+      "missense_algorithm_supported_roc_auc": {
+        "mean": 0.9393575262356806,
+        "sd": 0.00648194065049448
+      },
+      "all_in_scope_roc_auc": {
+        "mean": 0.9787267799643149,
+        "sd": 0.0018401665944088727
+      },
+      "label_permutation_missense_auc": {
+        "mean": 0.5163481012077947,
+        "sd": 0.011330886884882128
+      },
+      "per_drug_missense": {
+        "Amikacin": {
+          "n": 8,
+          "n_R": 0,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Bedaquiline": {
+          "n": 18,
+          "n_R": 14,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.9702380952380952,
+            "sd": 0.03035130662852846
+          }
+        },
+        "Capreomycin": {
+          "n": 9,
+          "n_R": 2,
+          "n_S": 7,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Clofazimine": {
+          "n": 16,
+          "n_R": 8,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Delamanid": {
+          "n": 1,
+          "n_R": 1,
+          "n_S": 0,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Ethambutol": {
+          "n": 59,
+          "n_R": 13,
+          "n_S": 46,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.890746934225195,
+            "sd": 0.051890386277534145
+          }
+        },
+        "Ethionamide": {
+          "n": 12,
+          "n_R": 10,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Isoniazid": {
+          "n": 36,
+          "n_R": 6,
+          "n_S": 30,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8666666666666667,
+            "sd": 0.049065338146265784
+          }
+        },
+        "Kanamycin": {
+          "n": 4,
+          "n_R": 0,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Levofloxacin": {
+          "n": 36,
+          "n_R": 18,
+          "n_S": 18,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8806584362139919,
+            "sd": 0.014329617569119442
+          }
+        },
+        "Linezolid": {
+          "n": 3,
+          "n_R": 1,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.6666666666666666,
+            "sd": 0.23570226039551584
+          }
+        },
+        "Moxifloxacin": {
+          "n": 32,
+          "n_R": 18,
+          "n_S": 14,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8928571428571428,
+            "sd": 0.014847846772912463
+          }
+        },
+        "Pyrazinamide": {
+          "n": 236,
+          "n_R": 204,
+          "n_S": 32,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8302696078431372,
+            "sd": 0.012172928452411233
+          }
+        },
+        "Rifampicin": {
+          "n": 140,
+          "n_R": 103,
+          "n_S": 37,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9879296772500656,
+            "sd": 0.0066898707866606955
+          }
+        },
+        "Streptomycin": {
+          "n": 20,
+          "n_R": 13,
+          "n_S": 7,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.7326007326007327,
+            "sd": 0.06969339776718116
+          }
+        }
+      }
+    },
+    "logreg_bio": {
+      "missense": {
+        "roc_auc": {
+          "mean": 0.9565006462316731,
+          "sd": 0.0016471883977716042
+        },
+        "pr_auc": {
+          "mean": 0.9727075571325955,
+          "sd": 0.0016630810937830625
+        },
+        "brier_raw": {
+          "mean": 0.07811327663535644,
+          "sd": 0.0013719402261253993
+        },
+        "brier_calibrated": {
+          "mean": 0.06560949203952256,
+          "sd": 0.0022245104319562068
+        },
+        "ece_calibrated": {
+          "mean": 0.033700279495683265,
+          "sd": 0.0013543828901058934
+        },
+        "unseen_gene_roc_auc": {
+          "mean": 0.5277287086106205,
+          "sd": 0.0348428218062841
+        },
+        "conformal_alpha_0.10": {
+          "coverage_R": {
+            "mean": 0.9205190592051906,
+            "sd": 0.025621360906620108
+          },
+          "coverage_S": {
+            "mean": 0.9071537290715371,
+            "sd": 0.0172202564672523
+          },
+          "abstain_rate": {
+            "mean": 0.09682539682539681,
+            "sd": 0.02180253733125557
+          },
+          "accuracy_on_answered": {
+            "mean": 0.9117180772312999,
+            "sd": 0.014193827830735915
+          },
+          "sensitivity_on_answered": {
+            "mean": 0.9139726363550675,
+            "sd": 0.03088555820779316
+          },
+          "specificity_on_answered": {
+            "mean": 0.9082189796421863,
+            "sd": 0.014641172861399545
+          }
+        }
+      },
+      "missense_algorithm_supported_roc_auc": {
+        "mean": 0.9522049987983658,
+        "sd": 0.001250279572741385
+      },
+      "all_in_scope_roc_auc": {
+        "mean": 0.9824574180135285,
+        "sd": 0.0008621456436501731
+      },
+      "label_permutation_missense_auc": {
+        "mean": 0.5033010756959003,
+        "sd": 0.010798667847263346
+      },
+      "per_drug_missense": {
+        "Amikacin": {
+          "n": 8,
+          "n_R": 0,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Bedaquiline": {
+          "n": 18,
+          "n_R": 14,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Capreomycin": {
+          "n": 9,
+          "n_R": 2,
+          "n_S": 7,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Clofazimine": {
+          "n": 16,
+          "n_R": 8,
+          "n_S": 8,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 1.0,
+            "sd": 0.0
+          }
+        },
+        "Delamanid": {
+          "n": 1,
+          "n_R": 1,
+          "n_S": 0,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Ethambutol": {
+          "n": 59,
+          "n_R": 13,
+          "n_S": 46,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8851727982162764,
+            "sd": 0.0221987823319285
+          }
+        },
+        "Ethionamide": {
+          "n": 12,
+          "n_R": 10,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.9833333333333334,
+            "sd": 0.023570226039551608
+          }
+        },
+        "Isoniazid": {
+          "n": 36,
+          "n_R": 6,
+          "n_S": 30,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8777777777777779,
+            "sd": 0.0446753262289438
+          }
+        },
+        "Kanamycin": {
+          "n": 4,
+          "n_R": 0,
+          "n_S": 4,
+          "sufficient_data": false,
+          "roc_auc": null
+        },
+        "Levofloxacin": {
+          "n": 36,
+          "n_R": 18,
+          "n_S": 18,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8796296296296297,
+            "sd": 0.037122671919071405
+          }
+        },
+        "Linezolid": {
+          "n": 3,
+          "n_R": 1,
+          "n_S": 2,
+          "sufficient_data": false,
+          "roc_auc": {
+            "mean": 0.5,
+            "sd": 0.0
+          }
+        },
+        "Moxifloxacin": {
+          "n": 32,
+          "n_R": 18,
+          "n_S": 14,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9140211640211641,
+            "sd": 0.03261594710565598
+          }
+        },
+        "Pyrazinamide": {
+          "n": 236,
+          "n_R": 204,
+          "n_S": 32,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.8510518790849674,
+            "sd": 0.008557738425300904
+          }
+        },
+        "Rifampicin": {
+          "n": 140,
+          "n_R": 103,
+          "n_S": 37,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.9987754745036298,
+            "sd": 0.00012369575460275276
+          }
+        },
+        "Streptomycin": {
+          "n": 20,
+          "n_R": 13,
+          "n_S": 7,
+          "sufficient_data": true,
+          "roc_auc": {
+            "mean": 0.7142857142857143,
+            "sd": 0.039110176747367456
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "random_forest": {
+      "1_discrimination": {
+        "a_all_labels": {
+          "delta_auc": -0.007040036737067101,
+          "ci_lower": -0.019870711323848905,
+          "ci_upper": 0.004918125731625294,
+          "ci_level": 0.9875,
+          "n_boot_used": 2000
+        },
+        "b_algorithm_supported": {
+          "delta_auc": -0.006023191540495021,
+          "ci_lower": -0.021214553753680643,
+          "ci_upper": 0.007327084400197324,
+          "ci_level": 0.9875,
+          "n_boot_used": 2000
+        },
+        "pass": false
+      },
+      "2_no_drug_clearly_worse": {
+        "per_drug": {
+          "Ethambutol": {
+            "delta_auc": 0.0078037904124861335,
+            "ci_lower": -0.042614933247200726,
+            "ci_upper": 0.07318287037037029,
+            "ci_level": 0.9875,
+            "n_boot_used": 1998
+          },
+          "Isoniazid": {
+            "delta_auc": 0.04074074074074052,
+            "ci_lower": -0.004926108374384231,
+            "ci_upper": 0.25,
+            "ci_level": 0.9875,
+            "n_boot_used": 1921
+          },
+          "Levofloxacin": {
+            "delta_auc": 0.012345679012345734,
+            "ci_lower": -0.07264957264957264,
+            "ci_upper": 0.11653370085292303,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Moxifloxacin": {
+            "delta_auc": -0.03042328042328024,
+            "ci_lower": -0.11324627687127693,
+            "ci_upper": 0.014500988992088112,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Pyrazinamide": {
+            "delta_auc": -0.04416870915032689,
+            "ci_lower": -0.12318591142490373,
+            "ci_upper": 0.022072857889035742,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Rifampicin": {
+            "delta_auc": -0.001661856030788167,
+            "ci_lower": -0.009058610122203648,
+            "ci_upper": 0.00046557134191863627,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Streptomycin": {
+            "delta_auc": 0.04395604395604402,
+            "ci_lower": -0.06415248981038456,
+            "ci_upper": 0.2414103835978838,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          }
+        },
+        "pass": true
+      },
+      "3_calibration_and_uncertainty": {
+        "brier_calibrated": {
+          "candidate": 0.061830144301322644,
+          "v1": 0.06113632088469559
+        },
+        "coverage_R": 0.9148418491484184,
+        "coverage_S": 0.9178082191780822,
+        "accuracy_on_answered": {
+          "candidate": 0.918723569208653,
+          "v1": 0.9149544199427869
+        },
+        "abstain_rate": {
+          "candidate": 0.0835978835978836,
+          "v1": 0.06560846560846562
+        },
+        "pass": true
+      },
+      "4_unseen_genes_not_worse": {
+        "candidate": 0.5562906672295734,
+        "v1": 0.5449529121161958,
+        "pass": true
+      },
+      "all_four_pass": false
+    },
+    "grad_boosting": {
+      "1_discrimination": {
+        "a_all_labels": {
+          "delta_auc": -0.019809130198091274,
+          "ci_lower": -0.04245098085570051,
+          "ci_upper": -0.0037570624947276922,
+          "ci_level": 0.9875,
+          "n_boot_used": 2000
+        },
+        "b_algorithm_supported": {
+          "delta_auc": -0.01847011936233267,
+          "ci_lower": -0.0404267655737861,
+          "ci_upper": -0.0007727165875036958,
+          "ci_level": 0.9875,
+          "n_boot_used": 2000
+        },
+        "pass": false
+      },
+      "2_no_drug_clearly_worse": {
+        "per_drug": {
+          "Ethambutol": {
+            "delta_auc": -0.021739130434782705,
+            "ci_lower": -0.09551882809861546,
+            "ci_upper": 0.03157632532417998,
+            "ci_level": 0.9875,
+            "n_boot_used": 1998
+          },
+          "Isoniazid": {
+            "delta_auc": -0.014814814814814947,
+            "ci_lower": -0.13541666666666666,
+            "ci_upper": 0.04047619047619044,
+            "ci_level": 0.9875,
+            "n_boot_used": 1921
+          },
+          "Levofloxacin": {
+            "delta_auc": -0.005144032921810648,
+            "ci_lower": -0.09804680577706898,
+            "ci_upper": 0.07735576923076934,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Moxifloxacin": {
+            "delta_auc": -0.02777777777777779,
+            "ci_lower": -0.12617937184343442,
+            "ci_upper": 0.05696310268678694,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Pyrazinamide": {
+            "delta_auc": -0.038807189542483744,
+            "ci_lower": -0.13328386643539447,
+            "ci_upper": 0.03649204695398457,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Rifampicin": {
+            "delta_auc": -0.011195661681098534,
+            "ci_lower": -0.0379227179765973,
+            "ci_upper": 0.00028524575018478305,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Streptomycin": {
+            "delta_auc": 0.007326007326007411,
+            "ci_lower": -0.20833333333333334,
+            "ci_upper": 0.2524816176470595,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          }
+        },
+        "pass": true
+      },
+      "3_calibration_and_uncertainty": {
+        "brier_calibrated": {
+          "candidate": 0.06675337925860503,
+          "v1": 0.06113632088469559
+        },
+        "coverage_R": 0.9034874290348743,
+        "coverage_S": 0.9056316590563166,
+        "accuracy_on_answered": {
+          "candidate": 0.9077824803088106,
+          "v1": 0.9149544199427869
+        },
+        "abstain_rate": {
+          "candidate": 0.12380952380952381,
+          "v1": 0.06560846560846562
+        },
+        "pass": false
+      },
+      "4_unseen_genes_not_worse": {
+        "candidate": 0.5274213319408799,
+        "v1": 0.5449529121161958,
+        "pass": true
+      },
+      "all_four_pass": false
+    },
+    "logreg_bio": {
+      "1_discrimination": {
+        "a_all_labels": {
+          "delta_auc": -0.005692023390253653,
+          "ci_lower": -0.012505586835021888,
+          "ci_upper": -0.0003161773196560121,
+          "ci_level": 0.9875,
+          "n_boot_used": 2000
+        },
+        "b_algorithm_supported": {
+          "delta_auc": -0.005622646799647413,
+          "ci_lower": -0.012520898466071404,
+          "ci_upper": 0.0005367570842751939,
+          "ci_level": 0.9875,
+          "n_boot_used": 2000
+        },
+        "pass": false
+      },
+      "2_no_drug_clearly_worse": {
+        "per_drug": {
+          "Ethambutol": {
+            "delta_auc": -0.027313266443701356,
+            "ci_lower": -0.0653779380341881,
+            "ci_upper": 0.0,
+            "ci_level": 0.9875,
+            "n_boot_used": 1998
+          },
+          "Isoniazid": {
+            "delta_auc": -0.0037037037037037646,
+            "ci_lower": -0.0714285714285714,
+            "ci_upper": 0.03763440860215054,
+            "ci_level": 0.9875,
+            "n_boot_used": 1921
+          },
+          "Levofloxacin": {
+            "delta_auc": -0.006172839506172867,
+            "ci_lower": -0.032370468073593096,
+            "ci_upper": 0.020476305730882438,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Moxifloxacin": {
+            "delta_auc": -0.006613756613756516,
+            "ci_lower": -0.033676598169632234,
+            "ci_upper": 0.010114123774509888,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Pyrazinamide": {
+            "delta_auc": -0.01802491830065356,
+            "ci_lower": -0.06414835362692174,
+            "ci_upper": 0.020567249022384156,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Rifampicin": {
+            "delta_auc": -0.0003498644275343743,
+            "ci_lower": -0.0015860368075091076,
+            "ci_upper": 0.0,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          },
+          "Streptomycin": {
+            "delta_auc": -0.01098901098901095,
+            "ci_lower": -0.11470052083333335,
+            "ci_upper": 0.06529513888888926,
+            "ci_level": 0.9875,
+            "n_boot_used": 2000
+          }
+        },
+        "pass": true
+      },
+      "3_calibration_and_uncertainty": {
+        "brier_calibrated": {
+          "candidate": 0.06560949203952256,
+          "v1": 0.06113632088469559
+        },
+        "coverage_R": 0.9205190592051906,
+        "coverage_S": 0.9071537290715371,
+        "accuracy_on_answered": {
+          "candidate": 0.9117180772312999,
+          "v1": 0.9149544199427869
+        },
+        "abstain_rate": {
+          "candidate": 0.09682539682539681,
+          "v1": 0.06560846560846562
+        },
+        "pass": true
+      },
+      "4_unseen_genes_not_worse": {
+        "candidate": 0.5277287086106205,
+        "v1": 0.5449529121161958,
+        "pass": true
+      },
+      "all_four_pass": false
+    }
+  },
+  "criteria_thresholds": {
+    "c1a_min_missense_auc_gain": 0.01,
+    "c1a_ci_lower_bound_above": 0.0,
+    "c1b_min_gain_algorithm_supported": 0.0,
+    "c2_min_point_change_per_drug": -0.05,
+    "c2_ci_upper_bound_at_least": 0.0,
+    "c3a_max_brier_increase": 0.005,
+    "c3b_min_class_coverage": 0.87,
+    "c3c_max_accuracy_drop": 0.01,
+    "c3c_max_abstention_increase": 0.05,
+    "c4_max_unseen_gene_auc_drop": 0.02
+  },
+  "evaluation": {
+    "rows": 1800,
+    "missense": 630,
+    "algorithm_supported_missense": 523,
+    "position_cv_seeds": [
+      0,
+      1,
+      2
+    ],
+    "bootstrap": {
+      "n": 2000,
+      "unit": "gene+position group",
+      "ci_level": 0.9875,
+      "seed": 20261128
+    },
+    "sufficient_drugs": [
+      "Ethambutol",
+      "Isoniazid",
+      "Levofloxacin",
+      "Moxifloxacin",
+      "Pyrazinamide",
+      "Rifampicin",
+      "Streptomycin"
+    ]
+  },
+  "outcome": {
+    "candidates_passing_all_criteria": [],
+    "proposed": null,
+    "note": "No model replaces V1 without the project owner's explicit approval."
+  }
+}

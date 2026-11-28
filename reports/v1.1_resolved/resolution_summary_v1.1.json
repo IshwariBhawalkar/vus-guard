@@ -1,0 +1,74 @@
+{
+  "decision_layer_version": "1.1",
+  "model_version": "v1 (frozen, unchanged)",
+  "interpretation": "These are decision-layer corrections applied AROUND the unchanged V1 model. They change which model outputs are reported, not the model. They do not improve, and must not be described as improving, ML performance: the metrics in reports/metrics.json and reports/sanity_checks.json describe the V1 model only, measured by internal cross-validation on WHO-labelled variants. None of these predictions has been validated against laboratory phenotypes.",
+  "inputs": "WHO catalogue 2023 grade-3 (uncertain significance) variants with in-scope effects",
+  "frozen_v1_reproduction": {
+    "rows": 33906,
+    "same_rows_and_order": true,
+    "p_resistant_identical": true,
+    "v1_decision_identical": true
+  },
+  "counts_v1": {
+    "S": 30431,
+    "R": 1744,
+    "abstain": 1731
+  },
+  "counts_resolved": {
+    "S": 23319,
+    "abstain": 8891,
+    "R": 1696
+  },
+  "transitions_v1_to_resolved": {
+    "R": {
+      "R": 1696,
+      "S": 0,
+      "abstain": 48
+    },
+    "S": {
+      "R": 0,
+      "S": 23319,
+      "abstain": 7112
+    },
+    "abstain": {
+      "R": 0,
+      "S": 0,
+      "abstain": 1731
+    }
+  },
+  "decisions_changed": 7160,
+  "r_s_flips": 0,
+  "changed_by_reason": {
+    "UNSEEN_GENE": 5452,
+    "TRUNCATION_NO_WHO_LOF": 1532,
+    "TRUNCATION_NO_WHO_LOF;UNSEEN_GENE": 176
+  },
+  "changed_by_effect": {
+    "missense_variant": 3752,
+    "upstream_gene_variant": 1650,
+    "frameshift": 1262,
+    "stop_gained": 365,
+    "LoF": 35,
+    "start_lost": 34,
+    "inframe_deletion": 27,
+    "inframe_insertion": 14,
+    "feature_ablation": 12,
+    "stop_lost": 9
+  },
+  "reason_code_counts": {
+    "UNSEEN_GENE": 5850,
+    "TRUNCATION_NO_WHO_LOF": 1966,
+    "MODEL_PREDICTION": 25015,
+    "MODEL_UNCERTAIN": 1473
+  },
+  "reason_code_meanings": {
+    "UNSEEN_GENE": "No labelled training mutations for this drug, gene and coordinate type; the model does not transfer to unseen genes (leave-gene-out AUC about 0.54).",
+    "TRUNCATION_NO_WHO_LOF": "Truncating variant (frameshift, premature stop, start loss, gene deletion or pooled LoF) in a drug-gene pair where WHO does not grade loss of function as resistance-associated (no pooled LoF entry, or pooled LoF graded 'uncertain'). VUS-Guard does not let the model call these.",
+    "MODEL_PREDICTION": "VUS-Guard V1 model with conformal prediction: a research hypothesis, not a WHO grade.",
+    "MODEL_UNCERTAIN": "The model's conformal prediction set (alpha = 0.10) contains both R and S, or neither."
+  },
+  "reference_check": {
+    "pass": 33904,
+    "not performed: irregular WHO name": 2
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "VUS-Guard V1 frozen artifacts. These files are the original trained model, its inputs and its outputs. They must never be modified or overwritten; tests/test_provenance.py fails if any hash changes. Corrected (decision-layer) outputs are written to new versioned files instead.",
+  "frozen_on": "2026-11-28",
+  "trained_on": "2026-11-25",
+  "training_environment": {
+    "python": "3.13.14",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5",
+    "source": "logs/training_log.txt"
+  },
+  "files": {
+    "models/vus_guard.joblib": "d40f3aa33800b7487f9f85b1b7d7c05c08509a731baffd17b6d5cd439486c563",
+    "models/catalogue_lookup.csv": "53e1e70279c8d62eadb5603cd1719115a659bc071af82d00823563388d309ae8",
+    "data/processed/catalogue_slim.csv": "609acef5f3ee733a557f0ac6d8b4a057fe9d9d08ea89469fdd27a4e968936dfb",
+    "reports/metrics.json": "a95617c32b00a583e3956cf79e3a2392d4b0f7d98db603ca9b973588727eaaef",
+    "reports/sanity_checks.json": "fdb0c451041e4b7663ae62d7e9a26a584cea5bb630aeb1afc673c41d396cb8d8",
+    "reports/vus_predictions.csv": "5bf2b89a2417d47a8f8912f7145b39e0b3cf0ec8988c0b7b33ec3b435fb7e353",
+    "reports/oof_predictions.csv": "4574c3c33adcf5a09c1c38f51aa2c25e2d7360c9d5d57d6142206e8b613ed344",
+    "reports/fig1_validation.png": "c71db8619430550f2c0c4cdf11d9651ba010d6b13a0881f34732d01686b7c66d",
+    "reports/fig2_abstention.png": "528aed011d081715ae61d748ec2f7505112ef8ee83640ded2bbe85a8234ef99b",
+    "reports/fig3_vus_predictions.png": "0c2226b39a67bdcf47a9a9df6266565558ea7634459388f30425d8340344e150",
+    "logs/training_log.txt": "bbbd72f3c8240aac786075858838aac5eef0d189383aa0263268898f512c68f5"
+  },
+  "reproducibility_note": "Retraining with the pinned environment reproduces reports/vus_predictions.csv and reports/sanity_checks.json byte-for-byte and all out-of-fold decisions exactly. The joblib bytes and out-of-fold probabilities differ at the ~1e-13 level (floating-point/BLAS noise), so retraining is compared on decisions and on probabilities within 1e-9, never by overwriting the frozen files."
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Mycobacterium tuberculosis H37Rv reference genome, NC_000962.3",
+  "sources": {
+    "mykrobe": {
+      "repository": "https://github.com/Mykrobe-tools/mykrobe",
+      "commit": "110b4c76120b15750a44991bff4fd961de3b07d7",
+      "path": "tests/ref_data/NC_000962.3.fasta",
+      "licence": "MIT"
+    },
+    "tbdb": {
+      "repository": "https://github.com/jodyphelan/tbdb",
+      "commit": "618cf0ff5f22886971bd437929d2c49defa6c7bf",
+      "path": "genome.fasta",
+      "licence": "LGPL-3.0 (used for cross-checking only; not redistributed)"
+    }
+  },
+  "who_sources": {
+    "genomic_coordinates": "data/raw/repo/Final Result Files/WHO-UCN-TB-2023.7-eng_genomic_coordinates.txt",
+    "gene_locations": "data/raw/repo/Input data files for Solo algorithms/additional-data/gene_locations.csv",
+    "pinned_in": "provenance/who_catalogue_v2.json"
+  },
+  "verification": {
+    "length": 4411532,
+    "sha256_uppercase_sequence": "72cab373ca5626cda25fae724432fd4da863ebeac9462f18b151c7a889be8284",
+    "independent_sources_identical": true,
+    "who_reference_alleles_checked": 144964,
+    "who_reference_alleles_concordant": 144964,
+    "who_distinct_positions_checked": 41719,
+    "catalogue_reference_checks": {
+      "distinct_variants": 30699,
+      "mismatches": 0,
+      "mismatch_examples": [],
+      "effect_disagreements": 0,
+      "effect_examples": [],
+      "name_disagreements": 0,
+      "name_examples": [],
+      "parse_errors": 2,
+      "parse_examples": [
+        "Rv0565c p.TrpLeu266*: PARSE_ERROR: unrecognised protein change 'p.TrpLeu266*'",
+        "gyrA p.Ter839delins???: PARSE_ERROR: cannot read inserted residues '???'"
+      ]
+    }
+  },
+  "derived_file": {
+    "path": "data/reference/h37rv_who_candidate_genes.json",
+    "sha256": "c655bb763f743988bf8580ed0fc1352c346701ddad6c304235ca9ccb2adc5c63",
+    "contents": "65 WHO candidate genes; gene sequence plus 2000 bp upstream on the gene strand; protein translation for coding genes"
+  },
+  "anchor_notes": {
+    "Rv1129c": "WHO variant naming places c.1 at 1254534, 24 bp beyond the gene_locations.csv boundary (1254510); WHO naming used."
+  },
+  "built": "2026-11-28"
+}
