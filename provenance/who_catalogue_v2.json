@@ -1,0 +1,31 @@
+{
+  "name": "WHO catalogue of mutations in Mycobacterium tuberculosis complex and their association with drug resistance, 2nd edition (2023)",
+  "who_document": "WHO/UCN/TB/2023.7",
+  "repository": "https://github.com/GTB-tbsequencing/mutation-catalogue-2023",
+  "commit": "0bb3914348c5a4c981859601447834c08f03ee3d",
+  "commit_date": "2025-08-28",
+  "licence": {
+    "data": "Open Data Commons Attribution License (ODC-By) v1.0 (Final Result Files/LICENSE.md)",
+    "code": "MIT (repository LICENSE)"
+  },
+  "files": {
+    "Final Result Files/WHO-UCN-TB-2023.7-eng.xlsx": "0cd2be5e90d9d43bffb7972d377ea7e2a66e57c77a9243f4fb85c9dd51f680db",
+    "Final Result Files/WHO-UCN-TB-2023.7-eng_genomic_coordinates.txt": "82812bf7e31a49581e9099b2a77ad576802ce300967131f489a5384082a62000"
+  },
+  "derived": {
+    "data/processed/catalogue_slim.csv": {
+      "sha256": "609acef5f3ee733a557f0ac6d8b4a057fe9d9d08ea89469fdd27a4e968936dfb",
+      "how": "src/prepare_data.py: sheet 'Catalogue_master_file', header row 3, columns 0-5, 105 (FINAL CONFIDENCE GRADING), 109 (Silent mutation)",
+      "verified": "Regenerated from the pinned commit on 2026-11-28: byte-identical to the committed file."
+    }
+  },
+  "expert_rules_source": {
+    "description": "Definitions of the WHO expert grading rules reproduced by VUS-Guard (src/vusguard/who_rules.py).",
+    "files": [
+      "Solo algorithm - R implementation/Constants.R (RRDR_INT = 426:452; POOLED_EFFECTS LoF = feature_ablation, frameshift, start_lost, stop_gained; SILENT_EFFECTS; EXTENDED_ADD_GENES)",
+      "Solo algorithm - R implementation/Grading.R (rule 22 RRDR; rule 23 LoF)",
+      "Solo algorithm - R implementation/SensSpec.R (expert rules applied to previously ungraded variants)"
+    ]
+  },
+  "attribution": "Data from the WHO mutation catalogue 2023 (GTB-tbsequencing/mutation-catalogue-2023), licensed under ODC-By v1.0."
+}

@@ -1,246 +1,168 @@
 ﻿# VUS-Guard
 
-### Uncertainty-Aware Prediction of Drug Resistance-Associated Mutations in \*Mycobacterium tuberculosis\*
-
-
+### Uncertainty-aware prediction of drug resistance-associated mutations in *Mycobacterium tuberculosis*
 
 <p align="center">
-
-&#x20; <strong>Developed by Ishwari Bhawalkar</strong><br>
-
-&#x20; Biotechnology | Machine Learning | Bioinformatics
-
+  <strong>Developed by Ishwari Bhawalkar</strong><br>
+  Biotechnology | Machine Learning | Bioinformatics
 </p>
-
-
 
 <p align="center">
-
-&#x20; <a href="https://ishwari-bhawalkar-vusguard.streamlit.app">Live Application</a> |
-
-&#x20; <a href="https://github.com/IshwariBhawalkar/vus-guard">GitHub Repository</a>
-
+  <a href="https://ishwari-bhawalkar-vusguard.streamlit.app">Live application</a> |
+  <a href="https://github.com/IshwariBhawalkar/vus-guard">GitHub repository</a>
 </p>
 
+> **Research prototype. Not clinically validated. Not medical advice.**
+> All performance figures below come from **internal** cross-validation on WHO-labelled variants.
+> No independent external validation has been performed yet.
 
-
-\---
-
-
+---
 
 ## Overview
 
+VUS-Guard looks at mutations that the WHO 2023 *M. tuberculosis* mutation catalogue grades as
+**uncertain significance** (grade 3). For each one it reports one of three outcomes: likely associated
+with resistance (**R**), likely not associated (**S**), or **abstain**. It abstains when the evidence is
+insufficient or a safety check fails.
 
+The project has two layers that are kept strictly apart:
 
-\*\*VUS-Guard\*\* is an uncertainty-aware machine learning research prototype designed to analyse genetic mutations associated with drug resistance in \*Mycobacterium tuberculosis\*.
+| Layer | What it is | Status |
+|---|---|---|
+| **V1 model** | Logistic regression on sequence-derived features with class-conditional (Mondrian) split-conformal prediction (alpha = 0.10) | **Frozen.** Byte-checked by SHA256 (`provenance/frozen_v1_manifest.json`) |
+| **Decision layer** | Input validation against H37Rv, WHO catalogue lookup, two WHO expert rules (RRDR, loss of function) and two safety checks around the frozen model | `src/vusguard/` |
 
+The decision layer decides which model outputs may be reported. **It does not change the model and does
+not improve its measured performance.** See [docs/METHODS_AND_LIMITATIONS.md](docs/METHODS_AND_LIMITATIONS.md).
 
+## What the app shows for each variant
 
-Drug-resistant tuberculosis remains a major global health challenge. Identifying mutations associated with resistance can support the interpretation of genomic data and contribute to research in precision medicine.
+1. **Decision**: RESISTANT, SUSCEPTIBLE, ABSTAIN or input rejected, with its basis (WHO grade, WHO rule or
+   model) and the reason in plain language.
+2. **WHO evidence**: the catalogue grade, or the WHO expert rule that applies, with its source.
+3. **Model prediction**: the unchanged V1 score, conformal prediction set and V1 decision.
 
+The input and H37Rv reference checks are in a collapsible panel.
 
+## Model performance (internal validation only)
 
-VUS-Guard uses machine learning to analyse mutation-related information and classify variants into three possible outcomes:
+All numbers come from repeated grouped 5-fold cross-validation **within the WHO catalogue**, where rows sharing a
+gene and position are never split across train and test (`reports/metrics.json`, `reports/sanity_checks.json`).
 
-
-
-\- \*\*Resistant:\*\* The model predicts an association with drug resistance.
-
-\- \*\*Susceptible:\*\* The model predicts an association with drug susceptibility.
-
-\- \*\*Abstain:\*\* The model does not make a confident prediction.
-
-
-
-Unlike a conventional binary classifier, VUS-Guard incorporates an abstention mechanism to avoid forcing predictions when the available evidence is insufficient.
-
-
-
-## Key Features
-
-
-
-\- Machine learning-based mutation classification.
-
-\- Drug-specific and gene-specific variant analysis.
-
-\- Uncertainty-aware prediction with an abstention mechanism.
-
-\- Model validation using held-out data.
-
-\- Sanity checks to evaluate model behaviour.
-
-\- Interactive Streamlit application.
-
-\- Visualisation of model performance and prediction results.
-
-
-
-## Technology Stack
-
-
-
-| Category | Technologies |
-
-|---|---|
-
-| Programming Language | Python |
-
-| Data Processing | Pandas, NumPy |
-
-| Machine Learning | Scikit-learn |
-
-| Bioinformatics | Biopython |
-
-| Model Persistence | Joblib |
-
-| Visualisation | Matplotlib |
-
-| Web Application | Streamlit |
-
-| Data Format | CSV, Excel |
-
-
-
-## Model Performance and Validation
-
-
-
-The model was evaluated using multiple validation approaches to examine its predictive performance and generalisation behaviour.
-
-
-
-| Evaluation Metric | Observed Result |
-
+| Evaluation | ROC-AUC |
 |---|---:|
-
-| Missense ROC-AUC | 0.962 |
-
-| Position-held-out mean AUC | 0.965 |
-
-| Label permutation mean AUC | 0.477 |
-
-| Leave-gene-out mean AUC | 0.545 |
-
-
-
-### Understanding the Results
-
-
-
-\- \*\*Missense ROC-AUC:\*\* Indicates strong discrimination on the evaluated missense mutation data.
-
-\- \*\*Position-held-out validation:\*\* Tests performance on mutation positions excluded during training.
-
-\- \*\*Label permutation:\*\* Checks whether the model performs better than expected when labels are shuffled.
-
-\- \*\*Leave-gene-out validation:\*\* Evaluates how well the model generalises to genes not represented in training.
-
-
-
-The lower leave-gene-out performance highlights an important limitation: predictions for previously unseen genes require additional evidence and careful interpretation.
-
-
-
-## Uncertainty-Aware Prediction
-
-
-
-A central feature of VUS-Guard is its ability to abstain from making a prediction.
-
-
-
-When the model encounters insufficient supporting evidence or an uncertain prediction, it can return an \*\*ABSTAIN\*\* result instead of automatically assigning a resistant or susceptible label.
-
-
-
-This is particularly important in genomic interpretation, where an incorrect prediction may lead to misleading conclusions.
-
-
-
-\*\*An abstention is not a diagnosis and does not indicate that a mutation is resistant or susceptible.\*\*
-
-
-
-## Data Source
-
-
-
-The project uses the WHO 2023 catalogue of mutations associated with drug resistance in \*Mycobacterium tuberculosis\* as its reference data source.
-
-
-
-The catalogue provides mutation-level information used in preparing the processed dataset for model development and evaluation.
-
-
-
-## Application
-
-
-
-The VUS-Guard application is built using Streamlit and provides an interactive interface for exploring mutation predictions.
-
-
-
-\*\*Try the application:\*\*
-
-
-
-\[Launch VUS-Guard](https://ishwari-bhawalkar-vusguard.streamlit.app)
-
-
-
-The application allows users to:
-
-\- Select a drug.
-
-\- Enter a gene and mutation.
-
-\- View the model's prediction.
-
-\- Examine prediction confidence and abstention behaviour.
-
-\- Review model reliability information.
-
-
-
-## Project Structure
-
-
+| Missense, unseen positions in known genes (630 labelled) | 0.962 |
+| Position-held-out check (sanity script) | 0.965 |
+| Label permutation (should be about 0.5) | 0.477 |
+| **Unseen genes** (gene-grouped CV) | **0.545** |
+| Baseline: hotspot distance only | 0.944 |
+| Baseline: gene prior only | 0.893 |
+
+How to read these numbers:
+- The model is informative for **new positions in genes that already have labelled mutations**. It does **not**
+  transfer to new genes, so the decision layer abstains there.
+- The baselines already reach 0.89 to 0.94. The model adds a modest gain; the main contribution is the calibrated abstention.
+- Pooled AUC hides weaker within-drug performance, and several drugs have very few labelled missense variants.
+  See [docs/METHODS_AND_LIMITATIONS.md](docs/METHODS_AND_LIMITATIONS.md).
+
+## Model calls vs final decisions (all 33,906 WHO grade-3 variants)
+
+| V1 model decision → final decision | R | S | abstain |
+|---|---:|---:|---:|
+| R (1,744) | 1,696 | 0 | 48 |
+| S (30,431) | 0 | 23,319 | 7,112 |
+| abstain (1,731) | 0 | 0 | 1,731 |
+
+The decision layer never flips R↔S and never turns an abstention into a call. It withdraws 7,160 calls:
+- **5,628** fall in drug/gene regions with no labelled training data. The original app already abstained
+  there, but the batch file did not.
+- **1,708** are truncating variants in drug–gene pairs where WHO graded pooled loss-of-function variants as
+  *uncertain*.
+- 176 variants meet both conditions.
+
+Summary: `reports/v1.1_resolved/resolution_summary_v1.1.json`. The full per-variant CSV is regenerated by
+`python3 -I src/vusguard/batch_resolve.py` and is not committed. The original `reports/vus_predictions.csv` is unchanged.
+
+## Data sources and provenance
+
+| Source | Version / pin | Licence | Use |
+|---|---|---|---|
+| WHO catalogue of mutations in MTBC, 2nd ed. (WHO/UCN/TB/2023.7), [GTB-tbsequencing/mutation-catalogue-2023](https://github.com/GTB-tbsequencing/mutation-catalogue-2023) | commit `0bb3914`, SHA256-checked | ODC-By 1.0 (data) | labels, lookup, expert-rule definitions |
+| H37Rv reference genome NC_000962.3 (GCA_000195955.2) | Mykrobe `110b4c7`, cross-checked against tbdb `618cf0f` | public sequence; Mykrobe MIT | reference-sequence validation |
+
+The reference was verified as follows:
+- The two independent copies are identical.
+- All 144,964 WHO reference alleles match.
+- All 65 coding sequences translate cleanly.
+- All 30,699 distinct WHO catalogue variants validate against it.
+
+Details are in `provenance/`. Attribution: data from the WHO mutation catalogue 2023, licensed under ODC-By v1.0.
+
+## Reproducing
+
+Tested with Python 3.13 and the pinned `requirements.txt`. `pyarrow` is required to load the model.
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+```bash
+python3 -I src/prepare_data.py          # fetch WHO at the pinned commit; verify the frozen slim CSV
+```
+
+```bash
+python3 -I src/vusguard/reproduce_v1.py # retrain V1 in build/repro_v1 and compare (frozen files untouched)
+```
+
+```bash
+python3 -I src/vusguard/batch_resolve.py
+```
+
+```bash
+python3 -m pytest
+```
+
+```bash
+streamlit run app/app.py
+```
+
+`run_all.sh` runs all of these steps. Rebuild the reference tables with `python3 -I src/vusguard/build_reference.py`.
+
+**Streamlit Community Cloud:** set the main file to `app/app.py` and choose **Python 3.13** under Advanced
+settings. The app needs no network access at runtime.
+
+## Project structure
 
 ```text
-
 vus-guard/
+├── app/app.py                      Streamlit app (resolved decision by default, V1 shown for comparison)
+├── src/
+│   ├── prepare_data.py             pinned WHO fetch + frozen-input verification
+│   ├── features.py, train.py       V1 feature and training code (unchanged)
+│   ├── predict.py                  V1 single-variant inference (unchanged; used for comparison)
+│   ├── sanity_checks.py, plots.py  V1 checks and figures (unchanged)
+│   └── vusguard/                   decision layer
+│       ├── hgvs.py                 mutation parsing / WHO-style normalisation
+│       ├── reference.py            H37Rv validation and annotation
+│       ├── build_reference.py      builds + verifies data/reference/
+│       ├── who_rules.py            WHO catalogue lookup and expert rules (RRDR, LoF)
+│       ├── safety.py               safety checks and reason codes
+│       ├── resolve.py              decision function shared by the app and the batch
+│       ├── batch_resolve.py        writes reports/v1.1_resolved/
+│       ├── reproduce_v1.py         isolated retraining check
+│       └── provenance.py           checksums and pinned fetches
+├── models/                         FROZEN V1 model and catalogue lookup
+├── data/processed/                 FROZEN WHO slim catalogue
+├── data/reference/                 verified H37Rv tables
+├── reports/                        FROZEN V1 outputs; v1.1_resolved/ holds the decision-layer summary
+├── provenance/                     checksums and source pins
+├── tests/                          pytest suite (CI: .github/workflows/tests.yml)
+└── docs/                           METHODS_AND_LIMITATIONS.md, viva_cheatsheet.md
+```
 
-â”‚
+## Scientific scope
 
-â”œâ”€â”€ app/
-
-â”‚   â””â”€â”€ app.py
-
-â”‚
-
-â”œâ”€â”€ data/
-
-â”‚   â””â”€â”€ processed/
-
-â”‚
-
-â”œâ”€â”€ models/
-
-â”‚   â””â”€â”€ vus\_guard.joblib
-
-â”‚
-
-â”œâ”€â”€ reports/
-
-â”‚   â”œâ”€â”€ fig1\_validation.png
-
-â”‚   â”œâ”€â”€ fig2\_abstention.png
-
-â”‚   â”œâ”€â”€ fig3\_vus\_predictions.png
-
-â”‚   â”œâ”€â”€ metrics.json
-
-â”‚   â”œâ”€â”€ o
-
+- Bacterial (*M. tuberculosis*) resistance only. Human variant databases such as ClinVar and human
+  interpretation frameworks such as ACMG/AMP are **not** used and must not be applied to these predictions.
+- WHO grades and WHO expert rules always take precedence over the model.
+- An abstention is not a diagnosis. It means VUS-Guard reports no call.

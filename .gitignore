@@ -2,3 +2,7 @@ data/raw/
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
+build/
+# large, fully regenerable output (python3 -I src/vusguard/batch_resolve.py)
+reports/v1.1_resolved/vus_predictions_resolved_v1.1.csv
